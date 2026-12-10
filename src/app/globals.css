@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --midnight: #091824;
+  --navy: #172a38;
+  --ivory: #f2e9e0;
+  --gold: #d5a66c;
+  --stone: #b7ada2;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  @apply bg-midnight font-sans text-ivory antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--gold); color: var(--midnight); }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply font-sans text-[0.68rem] font-medium uppercase tracking-eyebrow text-gold; }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold px-6 py-3 text-sm font-semibold tracking-[0.015em] text-midnight
+      transition duration-300 hover:-translate-y-0.5 hover:bg-[#e2b985] hover:shadow-[0_10px_28px_-10px_rgba(213,166,108,0.6)]
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-gold/60 px-6 py-3 text-sm font-medium tracking-[0.015em] text-gold
+      transition duration-300 hover:bg-gold/10
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+  .field {
+    @apply w-full rounded-xl border border-midnight/15 bg-white/60 px-4 py-3 text-sm text-midnight placeholder:text-midnight/40
+      transition focus:border-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/40;
+  }
+  .field[aria-invalid="true"] { @apply border-red-700/70; }
+}
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

@@ -1,0 +1,304 @@
+/* ======================================================================
+   OUR APPROACH MEGA MENU
+   Isolated component styles prevent legacy mega-menu rules from moving
+   card content over imagery or changing the premium two-panel layout.
+   ====================================================================== */
+
+.mega-menu-premium.mega-menu-approach .mega-menu-container {
+    max-width: 1510px;
+    padding: 12px 22px 16px;
+}
+
+.mega-menu-premium.mega-menu-approach .premium-mega-shell {
+    display: grid;
+    grid-template-columns: 285px minmax(0, 1fr);
+    min-height: 270px;
+}
+
+.mega-menu-premium.mega-menu-approach .premium-mega-sidebar,
+.mega-menu-premium.mega-menu-approach .premium-mega-content {
+    min-width: 0;
+}
+
+.mega-menu-premium.mega-menu-approach .premium-mega-content {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px 18px;
+}
+
+.mega-menu-premium.mega-menu-approach .premium-mega-sidebar {
+    padding: 20px 19px 17px;
+}
+
+.mega-menu-premium.mega-menu-approach .premium-mega-heading {
+    min-height: 42px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 124px;
+    align-items: stretch;
+    gap: 12px;
+    min-width: 0;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 102px minmax(0, 1fr);
+    min-width: 0;
+    height: 124px;
+    min-height: 124px;
+    border: 1px solid rgba(83, 119, 110, 0.14);
+    border-radius: 15px;
+    color: #1f3430;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(31, 52, 48, 0.055);
+    overflow: hidden;
+    text-decoration: none;
+    isolation: isolate;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-card::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, #8eb4a9, #55786f);
+    opacity: 0;
+    transform: scaleY(0.45);
+    transform-origin: center;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-card:hover {
+    border-color: rgba(83, 119, 110, 0.32);
+    box-shadow: 0 14px 30px rgba(31, 52, 48, 0.13);
+    transform: translateY(-3px);
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-card:hover::before {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-visual {
+    position: relative;
+    display: block;
+    min-width: 0;
+    min-height: 124px;
+    background: #dce7e3;
+    overflow: hidden;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(20, 48, 42, 0.04), rgba(20, 48, 42, 0.2));
+    pointer-events: none;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 124px;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-visual-contained {
+    background: #fff;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-visual-contained::after {
+    display: none;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-visual-contained img {
+    object-fit: contain;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-card:hover .approach-pillar-visual img {
+    transform: scale(1.07);
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    padding: 12px 29px 12px 12px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(127, 166, 155, 0.12), transparent 45%),
+        linear-gradient(145deg, #fff, #f9fbfa);
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-index {
+    display: block;
+    margin-bottom: 5px;
+    color: #668b82;
+    font-size: 0.55rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-content strong {
+    display: block;
+    color: #263d38;
+    font-size: 0.72rem;
+    font-weight: 730;
+    line-height: 1.3;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-description {
+    display: -webkit-box;
+    margin-top: 5px;
+    color: #748681;
+    font-size: 0.58rem;
+    line-height: 1.42;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-arrow {
+    position: absolute;
+    right: 13px;
+    bottom: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #55786f;
+    background: rgba(127, 166, 155, 0.12);
+    font-size: 0.52rem;
+    transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.mega-menu-premium.mega-menu-approach .approach-pillar-card:hover .approach-pillar-arrow {
+    color: #fff;
+    background: #55786f;
+    transform: translateX(2px);
+}
+
+@media (max-width: 1360px) {
+    .mega-menu-premium.mega-menu-approach .mega-menu-container {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .premium-mega-shell {
+        grid-template-columns: 255px minmax(0, 1fr);
+    }
+
+    .mega-menu-premium.mega-menu-approach .approach-pillar-card {
+        grid-template-columns: 88px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1160px) {
+    .mega-menu-premium.mega-menu-approach .premium-mega-shell {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .mega-menu-premium.mega-menu-approach .approach-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 112px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .premium-mega-shell { min-height: 330px; }
+
+    .mega-menu-premium.mega-menu-approach .approach-pillar-card {
+        height: 112px;
+        min-height: 112px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .approach-pillar-visual,
+    .mega-menu-premium.mega-menu-approach .approach-pillar-visual img { min-height: 112px; }
+}
+
+@media (max-width: 992px) {
+    .mega-menu-premium.mega-menu-approach .mega-menu-container {
+        padding: 12px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .premium-mega-shell {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+
+    .mega-menu-premium.mega-menu-approach .approach-pillar-card {
+        grid-template-columns: 92px minmax(0, 1fr);
+        min-height: 116px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .approach-pillar-visual,
+    .mega-menu-premium.mega-menu-approach .approach-pillar-visual img {
+        min-height: 116px;
+    }
+}
+
+@media (max-width: 767px) {
+    .mega-menu-premium.mega-menu-approach .premium-mega-shell {
+        display: block;
+        min-height: 0;
+    }
+
+    .mega-menu-premium.mega-menu-approach .premium-mega-sidebar {
+        display: none;
+    }
+
+    .mega-menu-premium.mega-menu-approach .premium-mega-content {
+        padding: 12px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .premium-mega-heading {
+        min-height: 0;
+        margin-bottom: 10px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .premium-mega-heading > a {
+        display: none;
+    }
+
+    .mega-menu-premium.mega-menu-approach .approach-menu-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .approach-pillar-card {
+        grid-template-columns: 96px minmax(0, 1fr);
+        min-height: 104px;
+    }
+
+    .mega-menu-premium.mega-menu-approach .approach-pillar-visual,
+    .mega-menu-premium.mega-menu-approach .approach-pillar-visual img {
+        min-height: 104px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mega-menu-premium.mega-menu-approach .approach-pillar-card,
+    .mega-menu-premium.mega-menu-approach .approach-pillar-card::before,
+    .mega-menu-premium.mega-menu-approach .approach-pillar-visual img,
+    .mega-menu-premium.mega-menu-approach .approach-pillar-arrow {
+        transition-duration: 0.01ms !important;
+    }
+}
