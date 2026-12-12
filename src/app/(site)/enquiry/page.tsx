@@ -12,7 +12,7 @@ export default function EnquiryPage({ searchParams }: { searchParams: { mineral?
         <div>
           <p className="eyebrow">Request Enquiry</p>
           <h1 className="mt-5 font-serif text-[clamp(2.2rem,4.5vw,3.6rem)] font-medium leading-[1.04]">Let&apos;s Build <span className="italic text-gold">Together</span></h1>
-          <p className="mt-6 max-w-sm leading-relaxed text-ivory/80">Tell us what you need and our team will respond. For anything urgent, call or message us directly.</p>
+          <p className="mt-6 max-w-sm leading-relaxed text-ivory/80">Tell us what you need and our team will respond. For anything urgent, call, message, or email us directly.</p>
           <div className="mt-8 space-y-4 text-sm">
             <a href={site.phoneHref} className="flex items-center gap-3 hover:text-gold"><Phone className="h-4 w-4 text-gold" aria-hidden />{site.phone}</a>
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 break-all hover:text-gold"><Mail className="h-4 w-4 text-gold" aria-hidden />{site.email}</a>

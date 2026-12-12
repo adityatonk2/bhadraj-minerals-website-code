@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { ImageSlot } from "@/components/ui/ImageSlot";
 import { assets } from "@/config/assets";
+import { site } from "@/config/site";
 
 function QuarryFallback() {
   return (
@@ -28,6 +29,7 @@ export function CTA() {
           <span className="hidden h-11 w-px shrink-0 bg-ivory/20 lg:block" aria-hidden />
           <p className="max-w-[26ch] text-sm leading-relaxed text-ivory/80">
             Have a query or project in mind? Our team is here to help.
+            <a href={`mailto:${site.email}`} className="mt-2.5 flex items-center gap-2 break-all text-gold transition hover:text-ivory"><Mail className="h-4 w-4 shrink-0" aria-hidden />{site.email}</a>
           </p>
           <Link href="/enquiry" className="btn-gold shrink-0 whitespace-nowrap lg:ml-auto">
             Request Enquiry <ArrowRight className="h-4 w-4" aria-hidden />

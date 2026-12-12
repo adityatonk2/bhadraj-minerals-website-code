@@ -20,18 +20,15 @@ export function Hero() {
   const [bgVideoFailed, setBgVideoFailed] = useState(false);
 
   useEffect(() => {
-    const desktopMq = window.matchMedia("(min-width: 768px)");
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      const shouldPlay = desktopMq.matches && !motionMq.matches;
+      const shouldPlay = !motionMq.matches;
       setUseBgVideo(shouldPlay);
       if (!shouldPlay) setBgVideoReady(false);
     };
     update();
-    desktopMq.addEventListener("change", update);
     motionMq.addEventListener("change", update);
     return () => {
-      desktopMq.removeEventListener("change", update);
       motionMq.removeEventListener("change", update);
     };
   }, []);
@@ -81,8 +78,8 @@ export function Hero() {
   }, [video]);
 
   return (
-    <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden bg-midnight pb-28 pt-28 sm:min-h-[760px] lg:pb-36 lg:pt-36">
-      <div data-art className="absolute inset-x-0 bottom-0 top-[40%] -z-10 md:top-0">
+    <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden bg-midnight pb-24 pt-24 sm:min-h-[760px] md:pb-28 md:pt-28 lg:pb-36 lg:pt-36">
+      <div data-art className="absolute inset-x-0 bottom-0 top-0 -z-10">
         <ImageSlot
           src={assets.heroImage}
           alt="Mineral formation in front of snow-capped mountains"
@@ -112,40 +109,40 @@ export function Hero() {
               setBgVideoReady(true);
             }}
             onError={() => setBgVideoFailed(true)}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[65%_50%] transition-opacity duration-700 md:object-center ${
               bgVideoReady ? "opacity-100" : "opacity-0"
             }`}
           />
         )}
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-midnight from-35% via-midnight/80 via-55% to-midnight/15 md:bg-gradient-to-r md:from-midnight md:from-0% md:via-midnight/65 md:via-50% md:to-transparent md:[mask-image:linear-gradient(to_right,black_35%,transparent_80%)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-midnight from-0% via-midnight/70 via-[45%] to-midnight/35 md:bg-gradient-to-r md:from-midnight md:from-0% md:via-midnight/65 md:via-50% md:to-transparent md:[mask-image:linear-gradient(to_right,black_35%,transparent_80%)]" />
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-midnight/80 to-transparent" />
 
       <div className="container-x relative">
-        <p data-eyebrow className="eyebrow mb-5">Premium Industrial Minerals</p>
-        <h1 className="max-w-[16ch] font-serif text-[clamp(2.25rem,4.9vw,4.5rem)] leading-[1.03] tracking-[-0.015em] text-ivory">
+        <p data-eyebrow className="eyebrow mb-4 md:mb-5">Premium Industrial Minerals</p>
+        <h1 className="max-w-[16ch] font-serif text-[clamp(2rem,9vw,2.9rem)] leading-[1.06] tracking-[-0.015em] text-ivory md:text-[clamp(2.25rem,4.9vw,4.5rem)] md:leading-[1.03]">
           {lines.map((l, i) => (
             <span key={l} className="block overflow-hidden pb-[0.06em]">
               <span data-line-inner className={`block ${i > 1 ? "font-normal italic text-gold" : "font-medium"}`}>{l}</span>
             </span>
           ))}
         </h1>
-        <p data-hero-sub className="mt-6 max-w-[34ch] text-[0.95rem] leading-[1.65] text-ivory/80">
+        <p data-hero-sub className="mt-5 max-w-[34ch] text-[0.95rem] leading-[1.65] text-ivory/80 md:mt-6">
           High-quality mineral solutions for industries that move the world.
         </p>
-        <div data-hero-sub className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div data-hero-sub className="mt-7 flex flex-col items-start gap-4 md:mt-9 md:flex-row md:flex-wrap md:items-center md:gap-x-8 md:gap-y-4">
           <Link href="#products" className="btn-gold">Explore Our Minerals <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           <button type="button" onClick={() => setVideo(true)} className="group inline-flex items-center gap-3 text-sm text-ivory/90 transition hover:text-gold">
             <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/35 transition group-hover:border-gold group-hover:text-gold"><Play className="h-4 w-4 translate-x-px" aria-hidden /></span>
             Watch Overview
           </button>
         </div>
-        <p data-hero-sub className="mt-10 flex max-w-xl flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ivory/75">
+        <p data-hero-sub className="mt-7 flex max-w-xl flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ivory/75 md:mt-10">
           <span>Calcite · Kaolin · Dolomite · Talc · Silica</span>
           <span aria-hidden className="text-gold/60">/</span>
           <span>24 – 2500 Mesh</span>
           <span aria-hidden className="text-gold/60">/</span>
-          <span>Pan-India Bulk &amp; Bagged Supply</span>
+          <span>Pan-India &amp; International Supply · 10+ Countries</span>
         </p>
       </div>
 

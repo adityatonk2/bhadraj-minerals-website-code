@@ -27,7 +27,7 @@ export function WhyUs() {
               Engineered for Purity. Built for Scale.
             </h2>
             <p className="mt-5 max-w-[34ch] text-[0.95rem] leading-[1.65] text-midnight/75">
-              From mineral vein selection to controlled micronizing and batch assay, every consignment meets industrial specification.
+              From mineral vein selection to controlled micronizing and batch assay, every consignment meets industrial specification and reaches customers across India and in 10+ countries.
             </p>
             <Link href="/enquiry" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-midnight transition hover:text-[#9a7040]">
               Request Quality Specs <ArrowRight className="h-4 w-4" aria-hidden />

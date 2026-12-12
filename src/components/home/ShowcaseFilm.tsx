@@ -32,7 +32,7 @@ export function ShowcaseFilm() {
       <div className="container-x">
         <div
           data-reveal
-          className="relative aspect-[848/336] w-full overflow-hidden rounded-xl border border-midnight/15 bg-midnight shadow-[0_24px_60px_-30px_rgba(9,24,36,0.45)]"
+          className="relative aspect-video w-full overflow-hidden rounded-xl border border-midnight/15 bg-midnight shadow-[0_24px_60px_-30px_rgba(9,24,36,0.45)]"
         >
           <video
             ref={videoRef}
@@ -44,7 +44,7 @@ export function ShowcaseFilm() {
             playsInline
             preload="metadata"
             aria-hidden="true"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         </div>
       </div>

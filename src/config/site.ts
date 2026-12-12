@@ -2,11 +2,11 @@ export const site = {
   name: "Bhadraj Minerals",
   tagline: "Pure Minerals. Infinite Possibilities.",
   description:
-    "Bhadraj Minerals supplies premium industrial minerals — calcite powder, china clay (kaolin), dolomite powder, soapstone (talc) and silica sand.",
+    "Bhadraj Minerals supplies premium industrial minerals — calcite powder, china clay (kaolin), dolomite powder, soapstone (talc) and silica sand — across India and internationally to 10+ countries.",
   phone: "+91 9352486738",
   phoneHref: "tel:+919352486738",
   whatsappHref: "https://wa.me/919352486738",
-  email: "bhadrajminerals@gmail.com",
+  email: "Bhadrajminerals@outlook.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };
 
@@ -141,9 +141,9 @@ export const industryDetails: Record<string, { minerals: string[]; role: string;
 export const strengths = [
   { title: "Exceptional Purity", detail: "Selected Himalayan-belt ore veins screened for whiteness and low iron.", icon: "gem" },
   { title: "Consistent Quality", detail: "Batch-wise sieve, whiteness, and moisture verification before dispatch.", icon: "shield" },
-  { title: "Reliable Supply", detail: "Dedicated inventory across micronized and granular mesh grades.", icon: "truck" },
+  { title: "Reliable Supply", detail: "Dedicated inventory across all mesh grades, supplying across India and to 10+ countries internationally.", icon: "truck" },
   { title: "Competitive Pricing", detail: "Direct mineral sourcing and in-house grinding without middlemen.", icon: "zap" },
-  { title: "On-Time Delivery", detail: "Scheduled dispatch in HDPE bags, jumbo bags, or bulk tippers.", icon: "clock" },
+  { title: "On-Time Delivery", detail: "Reliable, timely delivery across Pan-India and international markets in HDPE bags, jumbo bags, or bulk tippers.", icon: "clock" },
   { title: "Eco-Friendly Approach", detail: "Dust-controlled milling and responsible quarry stewardship.", icon: "leaf" },
 ] as const;
 
@@ -151,7 +151,7 @@ export const processStages = [
   { step: "01", title: "Selective Sourcing", detail: "Mineral sorting at source for low-impurity grade consistency." },
   { step: "02", title: "Precision Micronizing", detail: "Classifier-controlled grinding from 24 mesh to 2500 mesh." },
   { step: "03", title: "Laboratory Assay", detail: "Every lot checked for particle cut, brightness, and moisture." },
-  { step: "04", title: "Protected Dispatch", detail: "Moisture-sealed 25/50 kg & 1 MT jumbo bags delivered pan-India." },
+  { step: "04", title: "Protected Dispatch", detail: "Moisture-sealed 25/50 kg & 1 MT jumbo bags delivered reliably across Pan-India and international markets." },
 ] as const;
 
 export const sectorCategories = [
