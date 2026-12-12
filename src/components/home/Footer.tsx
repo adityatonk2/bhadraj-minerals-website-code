@@ -16,6 +16,7 @@ export function Footer() {
         <address className="space-y-3 text-sm not-italic text-ivory/85">
           <a href={site.phoneHref} className="flex items-center gap-3 transition hover:text-gold"><Phone className="h-4 w-4 text-gold" aria-hidden />{site.phone}</a>
           <a href={`mailto:${site.email}`} className="flex items-center gap-3 break-all transition hover:text-gold"><Mail className="h-4 w-4 text-gold" aria-hidden />{site.email}</a>
+          <a href={`mailto:${site.emailSecondary}`} className="flex items-center gap-3 break-all transition hover:text-gold"><Mail className="h-4 w-4 text-gold" aria-hidden />{site.emailSecondary}</a>
         </address>
       </div>
       <div className="border-t border-ivory/10">

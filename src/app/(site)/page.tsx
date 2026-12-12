@@ -10,7 +10,7 @@ import { site } from "@/config/site";
 export default function Home() {
   const ld = {
     "@context": "https://schema.org", "@type": "Organization", name: site.name, slogan: site.tagline,
-    url: site.url, telephone: site.phone, email: site.email,
+    url: site.url, telephone: site.phone, email: [site.email, site.emailSecondary],
   };
   return (
     <>

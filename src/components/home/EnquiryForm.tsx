@@ -97,6 +97,7 @@ export function EnquiryForm({ defaultMineral }: { defaultMineral?: string }) {
           </button>
           <a href={site.phoneHref} className="inline-flex items-center gap-2 text-sm font-medium"><Phone className="h-4 w-4" aria-hidden />{site.phone}</a>
           <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-sm font-medium"><Mail className="h-4 w-4" aria-hidden />{site.email}</a>
+          <a href={`mailto:${site.emailSecondary}`} className="inline-flex items-center gap-2 text-sm font-medium"><Mail className="h-4 w-4" aria-hidden />{site.emailSecondary}</a>
           <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium"><MessageCircle className="h-4 w-4" aria-hidden />WhatsApp</a>
         </div>
       </div>

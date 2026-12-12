@@ -16,6 +16,7 @@ export default function EnquiryPage({ searchParams }: { searchParams: { mineral?
           <div className="mt-8 space-y-4 text-sm">
             <a href={site.phoneHref} className="flex items-center gap-3 hover:text-gold"><Phone className="h-4 w-4 text-gold" aria-hidden />{site.phone}</a>
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 break-all hover:text-gold"><Mail className="h-4 w-4 text-gold" aria-hidden />{site.email}</a>
+            <a href={`mailto:${site.emailSecondary}`} className="flex items-center gap-3 break-all hover:text-gold"><Mail className="h-4 w-4 text-gold" aria-hidden />{site.emailSecondary}</a>
           </div>
         </div>
         <div className="relative rounded-[1.75rem] bg-ivory p-6 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.8)] sm:p-10">

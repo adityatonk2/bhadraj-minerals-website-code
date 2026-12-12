@@ -7,6 +7,7 @@ export const site = {
   phoneHref: "tel:+919352486738",
   whatsappHref: "https://wa.me/919352486738",
   email: "Bhadrajminerals@outlook.com",
+  emailSecondary: "bhadrajminerals@gmail.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };
 
