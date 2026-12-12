@@ -5,7 +5,7 @@ export const assets = {
   primaryLogo: "/images/primary-logo.png",
   heroImage: "/images/hero-mountains.webp",
   heroBackgroundVideo: "/videos/hero-mountain-loop.mp4",
-  showcaseVideo: "/videos/hero-video.mp4",
+  showcaseVideo: "https://bb6fk7lqvpemffp6.public.blob.vercel-storage.com/hero-video.MP4",
   heroVideo: "/videos/overview.mp4", // used by "Watch Overview"
   whyUsBackdrop: "/images/why-mountains.webp",
   ctaBackdrop: "/images/cta-quarry.webp",
