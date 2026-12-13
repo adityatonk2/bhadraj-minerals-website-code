@@ -2,13 +2,15 @@ export const site = {
   name: "Bhadraj Minerals",
   tagline: "Pure Minerals. Infinite Possibilities.",
   description:
-    "Bhadraj Minerals supplies premium industrial minerals — calcite powder, china clay (kaolin), dolomite powder, soapstone (talc) and silica sand — across India and internationally to 10+ countries.",
+    "Bhadraj Minerals is an industrial minerals manufacturer and supplier of calcite (calcium carbonate) powder, china clay (kaolin), dolomite powder, soapstone (talc) and silica sand — supplying Pan-India and internationally to 10+ countries.",
   phone: "+91 9352486738",
   phoneHref: "tel:+919352486738",
   whatsappHref: "https://wa.me/919352486738",
   email: "Bhadrajminerals@outlook.com",
   emailSecondary: "bhadrajminerals@gmail.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
 };
 
 export const nav = [

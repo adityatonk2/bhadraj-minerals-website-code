@@ -14,7 +14,6 @@ export const enquirySchema = z.object({
   mineral: z.string().refine((v) => (MINERAL_OPTIONS as readonly string[]).includes(v), "Choose a mineral"),
   quantity: z.string().trim().max(80).optional().or(z.literal("")),
   message: z.string().trim().min(10, "Tell us a little more (at least 10 characters)").max(2000),
-  website: z.string().max(0).optional().or(z.literal("")), // honeypot
 });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;

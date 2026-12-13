@@ -2,11 +2,9 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, Mail, MessageCircle, Phone, TriangleAlert } from "lucide-react";
+import { CheckCircle2, Mail, MessageCircle, Phone } from "lucide-react";
 import { MINERAL_OPTIONS, enquirySchema, type EnquiryInput } from "@/lib/schema";
 import { site } from "@/config/site";
-
-type Status = "idle" | "loading" | "success" | "error";
 
 function Field({ label, error, children, id, optional }: { label: string; error?: string; children: React.ReactNode; id: string; optional?: boolean }) {
   return (
@@ -20,52 +18,80 @@ function Field({ label, error, children, id, optional }: { label: string; error?
   );
 }
 
+function buildMessage(v: EnquiryInput) {
+  const lines: (string | null)[] = [
+    "New Enquiry — Bhadraj Minerals Website",
+    "",
+    `Name: ${v.fullName}`,
+    v.company ? `Company: ${v.company}` : null,
+    `Email: ${v.email}`,
+    `Phone: ${v.phone}`,
+    `Mineral Required: ${v.mineral}`,
+    v.quantity ? `Estimated Quantity: ${v.quantity}` : null,
+    "",
+    "Message:",
+    v.message,
+  ];
+  return lines.filter((l): l is string => l !== null).join("\n");
+}
+
+function whatsappUrlFor(v: EnquiryInput) {
+  const base = site.whatsappHref.split("?")[0];
+  return `${base}?text=${encodeURIComponent(buildMessage(v))}`;
+}
+
+function emailUrlFor(v: EnquiryInput) {
+  const subject = encodeURIComponent(`Enquiry: ${v.mineral} — ${v.fullName}`);
+  return `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(buildMessage(v))}`;
+}
+
 export function EnquiryForm({ defaultMineral }: { defaultMineral?: string }) {
-  const [status, setStatus] = useState<Status>("idle");
-  const [serverError, setServerError] = useState("");
+  const [sent, setSent] = useState<{ wa: string; mail: string } | null>(null);
   const initial = (MINERAL_OPTIONS as readonly string[]).includes(defaultMineral ?? "") ? defaultMineral! : "";
 
-  const { register, handleSubmit, reset, setError, formState: { errors } } = useForm<EnquiryInput>({
+  const { register, handleSubmit, reset, trigger, getValues, formState: { errors } } = useForm<EnquiryInput>({
     resolver: zodResolver(enquirySchema),
-    defaultValues: { fullName: "", company: "", phone: "", email: "", mineral: initial, quantity: "", message: "", website: "" },
+    defaultValues: { fullName: "", company: "", phone: "", email: "", mineral: initial, quantity: "", message: "" },
   });
 
   const aria = (k: keyof EnquiryInput) => ({ "aria-invalid": errors[k] ? true : undefined, "aria-describedby": errors[k] ? `${k}-err` : undefined } as const);
 
-  async function onSubmit(values: EnquiryInput) {
-    setStatus("loading");
-    setServerError("");
-    try {
-      const res = await fetch("/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) { setStatus("success"); reset(); return; }
-      if (res.status === 422 && data.fields) {
-        for (const [k, v] of Object.entries<string[]>(data.fields)) setError(k as keyof EnquiryInput, { message: v[0] });
-      }
-      setServerError(data.error ?? "Something went wrong. Please try again.");
-      setStatus("error");
-    } catch {
-      setServerError("Network problem. Check your connection and try again, or call us directly.");
-      setStatus("error");
-    }
+  function onSubmit(values: EnquiryInput) {
+    const links = { wa: whatsappUrlFor(values), mail: emailUrlFor(values) };
+    setSent(links);
+    reset();
+    window.open(links.wa, "_blank", "noopener,noreferrer");
   }
 
-  if (status === "success") {
+  async function onEmailSubmit() {
+    const valid = await trigger();
+    if (!valid) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      return;
+    }
+    const links = { wa: whatsappUrlFor(getValues()), mail: emailUrlFor(getValues()) };
+    setSent(links);
+    reset();
+    window.location.href = links.mail;
+  }
+
+  if (sent) {
     return (
       <div role="status" className="flex flex-col items-center gap-4 py-10 text-center text-midnight">
         <CheckCircle2 className="h-12 w-12 text-[#9a7040]" strokeWidth={1.3} aria-hidden />
-        <h2 className="font-serif text-3xl font-medium">Enquiry received</h2>
-        <p className="max-w-sm text-sm text-midnight/75">Thank you. Our team will contact you on the phone or email you provided.</p>
+        <h2 className="font-serif text-3xl font-medium">Your enquiry is ready</h2>
+        <p className="max-w-sm text-sm text-midnight/75">We&apos;ve prepared your details — send them via WhatsApp or email to complete your enquiry, and our team will respond shortly.</p>
         <div className="mt-2 flex flex-wrap justify-center gap-3">
-          <a href={site.whatsappHref} className="btn-gold"><MessageCircle className="h-4 w-4" aria-hidden />WhatsApp us</a>
-          <button type="button" onClick={() => setStatus("idle")} className="rounded-full border border-midnight/25 px-6 py-3 text-sm font-medium text-midnight">Send another enquiry</button>
+          <a href={sent.wa} target="_blank" rel="noopener noreferrer" className="btn-gold"><MessageCircle className="h-4 w-4" aria-hidden />Send via WhatsApp</a>
+          <a href={sent.mail} className="inline-flex items-center gap-2 rounded-full border border-midnight/25 px-6 py-3 text-sm font-medium text-midnight"><Mail className="h-4 w-4" aria-hidden />Send via Email</a>
+          <button type="button" onClick={() => setSent(null)} className="rounded-full border border-midnight/25 px-6 py-3 text-sm font-medium text-midnight">Send another enquiry</button>
         </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5 text-midnight sm:grid-cols-2" aria-busy={status === "loading"}>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5 text-midnight sm:grid-cols-2">
       <Field id="fullName" label="Full Name" error={errors.fullName?.message}><input id="fullName" autoComplete="name" className="field" {...aria("fullName")} {...register("fullName")} /></Field>
       <Field id="company" label="Company Name" optional error={errors.company?.message}><input id="company" autoComplete="organization" className="field" {...register("company")} /></Field>
       <Field id="phone" label="Phone Number" error={errors.phone?.message}><input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91" className="field" {...aria("phone")} {...register("phone")} /></Field>
@@ -80,21 +106,11 @@ export function EnquiryForm({ defaultMineral }: { defaultMineral?: string }) {
       <div className="sm:col-span-2">
         <Field id="message" label="Message" error={errors.message?.message}><textarea id="message" rows={5} className="field resize-y" {...aria("message")} {...register("message")} /></Field>
       </div>
-      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
-        <label>Website<input tabIndex={-1} autoComplete="off" {...register("website")} /></label>
-      </div>
 
       <div className="sm:col-span-2">
-        {status === "error" && (
-          <div role="alert" className="mb-4 flex items-start gap-3 rounded-xl border border-red-800/30 bg-red-50 p-4 text-sm text-red-900">
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            <p>{serverError} <a href={site.phoneHref} className="font-semibold underline">Call {site.phone}</a></p>
-          </div>
-        )}
         <div className="flex flex-wrap items-center gap-4">
-          <button type="submit" disabled={status === "loading"} className="btn-gold min-w-44 disabled:opacity-70">
-            {status === "loading" ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden />Sending…</> : "Send Enquiry"}
-          </button>
+          <button type="submit" className="btn-gold min-w-44"><MessageCircle className="h-4 w-4" aria-hidden />Send via WhatsApp</button>
+          <button type="button" onClick={onEmailSubmit} className="inline-flex items-center gap-2 rounded-full border border-midnight/25 px-6 py-3 text-sm font-medium text-midnight"><Mail className="h-4 w-4" aria-hidden />Send via Email</button>
           <a href={site.phoneHref} className="inline-flex items-center gap-2 text-sm font-medium"><Phone className="h-4 w-4" aria-hidden />{site.phone}</a>
           <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-sm font-medium"><Mail className="h-4 w-4" aria-hidden />{site.email}</a>
           <a href={`mailto:${site.emailSecondary}`} className="inline-flex items-center gap-2 text-sm font-medium"><Mail className="h-4 w-4" aria-hidden />{site.emailSecondary}</a>

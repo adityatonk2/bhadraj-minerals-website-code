@@ -20,9 +20,13 @@ export function Footer() {
         </address>
       </div>
       <div className="border-t border-ivory/10">
-        <div className="container-x flex flex-wrap justify-between gap-2 py-5 text-xs text-ivory/55">
+        <div className="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-xs text-ivory/55">
           <p>© {new Date().getFullYear()} Bhadraj Minerals. All rights reserved.</p>
-          <p>Crafted for a Stronger Tomorrow.</p>
+          <p>Developed &amp; Managed by <span className="text-ivory/75">Aditya Tonk</span></p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/privacy-policy" className="transition hover:text-gold">Privacy Policy</Link>
+            <p>Crafted for a Stronger Tomorrow.</p>
+          </div>
         </div>
       </div>
     </footer>

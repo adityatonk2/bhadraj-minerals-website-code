@@ -3,7 +3,17 @@ import { Mail, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/home/EnquiryForm";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = { title: "Request an Enquiry", description: "Tell us which mineral you need and in what quantity. Bhadraj Minerals will get back to you." };
+export const metadata: Metadata = {
+  title: "Request an Enquiry",
+  description: "Tell us which mineral you need and in what quantity. Bhadraj Minerals supplies Pan-India and internationally to 10+ countries — send your enquiry via WhatsApp or email.",
+  alternates: { canonical: "/enquiry" },
+  openGraph: {
+    title: `Request an Enquiry | ${site.name}`,
+    description: "Tell us which mineral you need and in what quantity. Bhadraj Minerals supplies Pan-India and internationally to 10+ countries — send your enquiry via WhatsApp or email.",
+    url: `${site.url}/enquiry`,
+    type: "website",
+  },
+};
 
 export default function EnquiryPage({ searchParams }: { searchParams: { mineral?: string } }) {
   return (
